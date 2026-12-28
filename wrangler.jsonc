@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "termas",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    // mantém os endereços com .html, iguais aos do desenvolvimento
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}

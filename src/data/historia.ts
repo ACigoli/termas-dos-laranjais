@@ -1,0 +1,20 @@
+/** Linha do tempo publicada em termas.com.br/historico; 2025 e 2026 vêm das notícias do parque. */
+export const HISTORIA: { ano: string; titulo: string; itens: string[]; atracao?: string }[] = [
+  { ano: '1984', titulo: 'Nasce o clube', itens: ['Fundação do clube que daria origem ao parque.'] },
+  { ano: '1985', titulo: 'Mãos à obra', itens: ['Começam as obras.'] },
+  { ano: '1987', titulo: 'Portas abertas', itens: ['Inauguração do clube, com o Toboágua Hula Hula entre as primeiras atrações.'], atracao: 'toboagua-hula-hula' },
+  { ano: '2000', titulo: 'O clube vira parque', itens: ['Abre a primeira piscina de ondas.', '23.927 visitantes.'], atracao: 'piscina-de-ondas' },
+  { ano: '2007', titulo: 'Surfe no interior', itens: ['Abre a Pista de Surf.', 'A Ressurgência é patenteada, única no mundo.', '510.716 visitantes.'], atracao: 'pista-de-surf' },
+  { ano: '2013', titulo: 'Lá vai a boia', itens: ['Abre a Asa Delta.'], atracao: 'asa-delta' },
+  { ano: '2014', titulo: 'Corredeira e ranking', itens: ['Abre o Rio Selvagem.', 'Quarto parque aquático mais visitado do mundo.'], atracao: 'rio-selvagem' },
+  { ano: '2015', titulo: 'Onda em meia-lua', itens: ['Abre o Surf Master.'], atracao: 'surf-master' },
+  { ano: '2016', titulo: 'De cara nova', itens: ['O complexo de toboáguas Crazy reabre.', 'Abrem a Calçada dos Sonhos e a área verde, com vestiário e enfermaria.'], atracao: 'crazy' },
+  { ano: '2017', titulo: 'Montanha-russa na água', itens: ['Abre a Montanha-russa aquática.', 'De novo o quarto mais visitado do mundo.'], atracao: 'montanha-russa-aquatica' },
+  { ano: '2019', titulo: 'O ano do Lendário', itens: ['Abre o Lendário.', 'Primeiro do Brasil e da América Latina em visitantes.', 'Começa o programa de integridade.'], atracao: 'lendario' },
+  { ano: '2020', titulo: 'Espaço para os pequenos', itens: ['Abre o Play Kids.'], atracao: 'play-kids' },
+  { ano: '2022', titulo: '35 anos', itens: ['O parque adere ao Pacto Global da ONU.'] },
+  { ano: '2023', titulo: 'Banho grego', itens: ['Abre o Hidro Spa.', 'Começa a obra do Complexo Nações.'], atracao: 'hidro-spa' },
+  { ano: '2024', titulo: 'Mais Play Kids', itens: ['Abre a expansão do Play Kids.'], atracao: 'expansao-play-kids' },
+  { ano: '2025', titulo: 'Adeus ao fundador', itens: ['Olímpia se despede de Benito Benatti.', '1,95 milhão de visitantes, o terceiro parque aquático mais visitado do mundo.'] },
+  { ano: '2026', titulo: 'Gigante Nações', itens: ['Uma torre de 33 metros e dois percursos, Brasil e Itália.'], atracao: 'gigante-nacoes' },
+]
