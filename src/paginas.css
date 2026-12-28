@@ -267,7 +267,7 @@
   .river__course > svg { left: 0; translate: -22px 0; }
   .footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stay__actions { column-gap: 0.9rem; }
-  .river li:nth-child(n) { width: auto; margin-left: 92px; min-height: 14rem; align-items: flex-start; text-align: left; }
+  .river li:nth-child(n) { width: auto; margin-left: 106px; min-height: 14rem; align-items: flex-start; text-align: left; }
   .map__card { position: static; width: auto; margin: 0 var(--gutter); padding: 1.25rem 0 0; box-shadow: none; border-radius: 0; }
   .map__card[data-open='false'] { display: none; }
   .map__window { --alto: clamp(22rem, 56 * var(--svh), 30rem); }
