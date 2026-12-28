@@ -5,19 +5,15 @@ export const WHATSAPP = 'https://api.whatsapp.com/send?phone=551732793500'
 export const TELEFONE = '(17) 3279-3500'
 export const MAPS = 'https://www.google.com/maps/search/?api=1&query=Termas+dos+Laranjais+Olimpia+SP'
 
-export const PRECOS = {
-  tabela: 'dezembro de 2026',
-  valeAte: '2026-12-31',
-  online: { inteira: 189, meia: 94.5, crianca: 30 },
-  bilheteria: { inteira: 199, meia: 99.5, crianca: 30 },
-}
-
 const HORARIO = { abre: 9, fecha: 17 }
 /** Dias com horário diferente, no formato AAAA-MM-DD. */
 const ESPECIAIS: Record<string, { nome: string; abre: number; fecha: number }> = {
   '2026-12-25': { nome: 'Natal', abre: 12, fecha: 17 },
   '2027-01-01': { nome: 'Ano Novo', abre: 12, fecha: 17 },
 }
+
+/** Horário do parque num dia AAAA-MM-DD. `nome` só existe nos dias especiais. */
+export const horarioDe = (dia: string): { abre: number; fecha: number; nome?: string } => ESPECIAIS[dia] ?? HORARIO
 
 /** Data e hora em Olímpia, qualquer que seja o fuso de quem visita o site. */
 function emOlimpia(date: Date) {
@@ -58,8 +54,6 @@ export function avisoDeHorario(date = new Date()) {
   const [, mes, d] = proximo.split('-')
   return `${nome}, ${d}/${mes}: o parque abre das ${abre}h às ${fecha}h.`
 }
-
-export const tabelaVencida = (date = new Date()) => emOlimpia(date).dia > PRECOS.valeAte
 
 /** Horário do parque no dia, já com os dias especiais. `semana`: 0 é domingo. */
 export function diaNoParque(date = new Date()) {

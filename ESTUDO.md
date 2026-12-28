@@ -102,7 +102,8 @@ Continuam no site oficial: compra, cadastro de influenciador, currículo, área 
 
 ### Onde atualizar o conteúdo
 
-- `src/data/parque.ts`: preços e horários especiais.
+- `src/data/calendario.ts`: preços de cada mês, preço do armário e último dia à venda na loja (`VENDA_ATE`). A loja oficial não aceita consulta de outro site nem data no link, por isso o calendário é uma cópia conferida à mão.
+- `src/data/parque.ts`: horários especiais.
 - `src/data/atracoes.ts`: atrações, alturas, horários e manutenção. As duas manutenções também aparecem em `src/pages/Hoje.tsx`.
 - `src/data/duvidas.ts`, `noticias.ts`, `hospedagem.ts`, `comida.ts`, `bichos.ts` e `historia.ts`: o conteúdo de cada página.
 - `src/data/mapa.ts`: posições lidas do mapa em PDF do parque, anterior ao Gigante Nações.

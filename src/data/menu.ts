@@ -5,7 +5,7 @@ export const GRUPOS: { nome: string; paginas: Pagina[] }[] = [
   {
     nome: 'Visita',
     paginas: [
-      { nome: 'Ingressos', href: '/#ingressos', texto: 'Calcule quanto custa o dia', palavras: 'preco valor quanto custa tarifa tarifario comprar ingresso entrada bilheteria loja crianca meia inteira' },
+      { nome: 'Ingressos', href: '/#ingressos', texto: 'Escolha o dia e veja quanto custa', palavras: 'calendario data dia agendar pix preco valor quanto custa tarifa tarifario comprar ingresso entrada bilheteria loja crianca meia inteira' },
       { nome: 'Hoje no parque', href: '/hoje.html', texto: 'O que abre em cada horário e o que está em manutenção', palavras: 'horario agora aberto fechado manutencao funcionando parado funcionamento' },
       { nome: 'Mapa', href: '/mapa.html', texto: 'Onde fica cada atração e o que tem por perto', palavras: 'mapa localizacao onde fica vestiario portaria' },
       { nome: 'Dúvidas', href: '/#duvidas', texto: 'Documentos, roupas, armários e regras', palavras: 'pergunta ajuda regra' },
