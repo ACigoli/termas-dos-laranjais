@@ -48,6 +48,19 @@ export default function Hero({ linhas, conteudo, fontsReady, open, onReady }: He
     }
   }, [fontsReady, onReady, titulo, compact])
 
+  // o iPhone pode desligar o WebGL de uma aba em segundo plano; o título em HTML assume até ele voltar
+  useEffect(() => {
+    const el = canvas.current!
+    const caiu = () => setPlain(true)
+    const voltou = () => setPlain(false)
+    el.addEventListener('webglcontextlost', caiu)
+    el.addEventListener('webglcontextrestored', voltou)
+    return () => {
+      el.removeEventListener('webglcontextlost', caiu)
+      el.removeEventListener('webglcontextrestored', voltou)
+    }
+  }, [])
+
   // gotas caem na piscina assim que a onda do loading passa
   useEffect(() => {
     if (!open) return
@@ -197,7 +210,7 @@ export default function Hero({ linhas, conteudo, fontsReady, open, onReady }: He
 
   return (
     <section
-      className={plain ? 'hero hero--plain' : 'hero'}
+      className={`hero${plain ? ' hero--plain' : ''}${compact ? ' hero--busca' : ''}`}
       ref={root}
       onPointerMove={onMove}
       onPointerDown={onDown}

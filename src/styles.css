@@ -365,3 +365,16 @@ html:has(.sheet[open]) { overflow: hidden; background: #677f9a; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* ---------- aparelhos antigos e falhas ---------- */
+/* svh só existe a partir do Safari 15.4 */
+:root { --svh: 1vh; }
+@supports (height: 1svh) { :root { --svh: 1svh; } }
+@supports not (aspect-ratio: 1) { .food-pile { width: 19rem; height: 19rem; } }
+.hero--plain.hero--busca h1 { top: 25%; transform: translateY(-50%); font-size: min(14vw, 20vh); }
+/* no toque, o contorno de foco da área de scroll saía cortado nas laterais da ficha */
+@media (pointer: coarse) { .scroller__area:focus-visible { outline: none; } }
+dialog:not([open]) { display: none; }
+.sem-dialog dialog[open] { display: block; position: fixed; z-index: 30; inset: 4vh 0 auto; margin: 0 auto; box-shadow: 0 0 0 100vmax rgb(1 42 87 / 0.6); }
+.falha { min-height: 100vh; display: grid; place-content: center; gap: 1rem; padding: var(--gutter); background: var(--pool); color: var(--ink); text-align: center; }
+.falha a { display: inline-block; padding: 0.7rem; color: inherit; font-weight: 700; }

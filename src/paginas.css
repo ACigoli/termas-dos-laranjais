@@ -1,6 +1,6 @@
 /* páginas internas */
 .top {
-  position: relative; min-height: min(34rem, 74svh); padding: 7.5rem var(--gutter) clamp(8rem, 18vh, 11rem);
+  position: relative; min-height: min(34rem, 74 * var(--svh)); padding: 7.5rem var(--gutter) clamp(8rem, 18vh, 11rem);
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center;
 }
 .top h1 { font-size: clamp(3rem, 1.4rem + 6.4vw, 7.4rem); margin-bottom: 2rem; }
@@ -11,10 +11,10 @@
 .top__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 /* a cena roda dentro de uma boia listrada */
 .porthole {
-  position: relative; justify-self: center; width: min(100%, 27rem, 52svh); aspect-ratio: 1; border-radius: 50%; padding: clamp(26px, 9%, 44px);
+  position: relative; justify-self: center; width: min(100%, 27rem, 52 * var(--svh)); aspect-ratio: 1; border-radius: 50%; padding: clamp(26px, 9%, 44px);
   background: repeating-conic-gradient(from 11deg, #fff 0 22.5deg, #e8357a 0 45deg); box-shadow: inset 0 0 0 7px rgb(1 42 87 / 0.13), 0 14px 34px rgb(1 42 87 / 0.28);
 }
-.porthole canvas { display: block; width: 100%; height: 100%; border-radius: 50%; background: #dff6ff; box-shadow: 0 0 0 7px rgb(1 42 87 / 0.13); }
+.porthole canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #dff6ff; box-shadow: 0 0 0 7px rgb(1 42 87 / 0.13); }
 
 .field { display: grid; gap: 0.5rem; font-size: 1rem; }
 .field input, .field textarea { width: 100%; min-height: 48px; padding: 0.6rem 1.2rem; border: 2px solid var(--navy); border-radius: 24px; background: #fff; color: inherit; font: inherit; font-size: 1.1rem; }
@@ -86,11 +86,11 @@
 .map__zoom button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--navy); color: #fff; font-size: 1.5rem; line-height: 1; }
 .map__zoom button:disabled { background: #cfe3ee; color: #4d6a87; cursor: default; }
 .map__frame { position: relative; }
-.map__window { --alto: clamp(27rem, 70svh, 44rem); height: var(--alto); overflow: auto; overscroll-behavior-x: contain; background: #8fd49a; cursor: grab; scrollbar-width: none; user-select: none; }
+.map__window { --alto: clamp(27rem, 70 * var(--svh), 44rem); height: var(--alto); overflow: auto; overscroll-behavior-x: contain; background: #8fd49a; cursor: grab; scrollbar-width: none; user-select: none; }
 .map__window::-webkit-scrollbar { display: none; }
 .map__window:active { cursor: grabbing; }
 .map__window:focus-visible { outline-offset: -4px; box-shadow: none; }
-.map__ground { position: relative; height: calc(var(--alto) * var(--zoom)); aspect-ratio: 1560 / 430; }
+.map__ground { position: relative; height: calc(var(--alto) * var(--zoom)); width: calc(var(--alto) * var(--zoom) * 1560 / 430); }
 .map__ground > svg { display: block; width: 100%; height: 100%; }
 .pin { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0; border: 10px solid var(--cor); border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #fff, 0 4px 10px 3px rgb(1 42 87 / 0.35); transition: scale 0.2s, opacity 0.2s; }
 .pin::before { content: ''; position: absolute; inset: -15px; border-radius: 50%; }
@@ -137,7 +137,7 @@
 .agencies li { padding: 0.45rem 0; break-inside: avoid; font-weight: 550; font-size: 1.05rem; }
 
 /* onde comer */
-.food-pile { position: relative; justify-self: center; width: min(100%, 27rem, 52svh); aspect-ratio: 1; border-radius: 50%; background: #ff8f3c; }
+.food-pile { position: relative; justify-self: center; width: min(100%, 27rem, 52 * var(--svh)); aspect-ratio: 1; border-radius: 50%; background: #ff8f3c; }
 .food-pile svg { position: absolute; width: 44%; }
 .food-pile svg:nth-child(1) { left: 28%; top: 30%; width: 50%; rotate: -8deg; z-index: 1; }
 .food-pile svg:nth-child(2) { left: 4%; top: 8%; rotate: -12deg; }
@@ -270,5 +270,5 @@
   .river li:nth-child(n) { width: auto; margin-left: 92px; min-height: 14rem; align-items: flex-start; text-align: left; }
   .map__card { position: static; width: auto; margin: 0 var(--gutter); padding: 1.25rem 0 0; box-shadow: none; border-radius: 0; }
   .map__card[data-open='false'] { display: none; }
-  .map__window { --alto: clamp(22rem, 56svh, 30rem); }
+  .map__window { --alto: clamp(22rem, 56 * var(--svh), 30rem); }
 }

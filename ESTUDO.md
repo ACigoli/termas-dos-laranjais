@@ -121,3 +121,13 @@ Cada ficha abre com uma cena desenhada em canvas (`src/cenas`), feita a partir d
 - `descidas.ts`: toboáguas, Asa Delta, Lendário e Xícara Maluca.
 - `aguas.ts`: rios, ondas, surfe, área infantil, relaxamento, animais e esportes.
 - `index.ts`: liga cada atração à sua cena. Atração nova sem cena abre a ficha só com os dados.
+
+### iPhone, iPad e Mac
+
+Testado no WebKit 14.2, 15.4, 16.4 e 27.2, com tela de iPhone, em 28/12/2026. Faltou um aparelho real.
+
+- `src/compat.ts`: peças que faltam em Safaris antigos (`<dialog>`, `roundRect`, `at`).
+- `src/components/Protecao.tsx`: tela de reserva se o React falhar.
+- `vite.config.ts`: aviso dentro do HTML para quando o JavaScript não baixa, e sintaxe compatível com iOS 14.
+- Todo acesso a `sessionStorage` e `localStorage` precisa de `try`: com cookies bloqueados, o Safari dá erro.
+- Não usar cache longo em `public/_headers`: a Cloudflare aplica a regra também aos erros 404.

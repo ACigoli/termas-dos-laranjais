@@ -12,7 +12,14 @@ import Topo, { type TopoProps } from './Topo'
 type Props = { children: ReactNode } & ({ hero: Pick<HeroProps, 'linhas' | 'conteudo'>; topo?: never } | { topo: TopoProps; hero?: never })
 
 // o nascer do sol aparece uma vez por sessão; depois, só a onda
-const jaVisitou = sessionStorage.getItem('termas-visitou') === '1'
+// com os cookies bloqueados, o Safari dá erro só de tocar no sessionStorage
+const jaVisitou = (() => {
+  try {
+    return sessionStorage.getItem('termas-visitou') === '1'
+  } catch {
+    return false
+  }
+})()
 
 /** O que as páginas têm em comum: loading, menu, piscina, scroll suave e rodapé. */
 export default function Shell({ hero, topo, children }: Props) {
@@ -26,7 +33,16 @@ export default function Shell({ hero, topo, children }: Props) {
     Promise.all([
       document.fonts.load('100px "Bagel Fat One"', 'Termas'),
       document.fonts.load('16px "Onest Variable"', 'Termas'),
-    ]).finally(() => setFontsReady(true))
+    ])
+      .catch(() => {}) // sem a fonte, vale a do sistema
+      .finally(() => setFontsReady(true))
+    // conexão ruim: a página abre mesmo sem a fonte ou a piscina
+    const fonte = setTimeout(() => setFontsReady(true), 3000)
+    const piscina = setTimeout(() => setWaterReady(true), 7000)
+    return () => {
+      clearTimeout(fonte)
+      clearTimeout(piscina)
+    }
   }, [])
 
   useEffect(() => {
@@ -67,7 +83,11 @@ export default function Shell({ hero, topo, children }: Props) {
 
   const handleWater = useCallback(() => setWaterReady(true), [])
   const handleOpen = useCallback(() => {
-    sessionStorage.setItem('termas-visitou', '1')
+    try {
+      sessionStorage.setItem('termas-visitou', '1')
+    } catch {
+      // sem armazenamento, o nascer do sol aparece de novo na próxima página
+    }
     setOpen(true)
   }, [])
   const handleGone = useCallback(() => setLoaderGone(true), [])
